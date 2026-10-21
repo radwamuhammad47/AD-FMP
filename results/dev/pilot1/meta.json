@@ -1,0 +1,43 @@
+{
+ "args": {
+  "split": "dev",
+  "conditions": "dev:H4_nominal,dev:H1_heavy,dev:H2_slippery,dev:H3_both",
+  "methods": "B_fixed,C_random,D_passive,E_active,E_fixedprobe,F_oracle,G_sysid",
+  "n": 12,
+  "seed_offset": 0,
+  "methods_config": "configs/methods.yaml",
+  "override": [],
+  "env_override": [],
+  "out": "results/dev/pilot1",
+  "procs": 22
+ },
+ "policy_checksum": "c154ea759a56d953",
+ "n_episodes": 336,
+ "wall_s": 49.0,
+ "methods_config": {
+  "common": {
+   "max_probes": 3,
+   "abort_below": 0.1,
+   "temperature": 1.0,
+   "stop_expected_success": 0.9
+  },
+  "B_fixed": {
+   "fixed_grip": 30.0,
+   "fixed_load": 0.9
+  },
+  "E_active": {
+   "objective": "eig",
+   "lambdas": {
+    "time": 0.02,
+    "risk": 1.0,
+    "disruption": 0.05
+   },
+   "min_score": 0.0
+  },
+  "E_fixedprobe": {
+   "fixed_probe": "weigh_firm"
+  }
+ },
+ "overrides": [],
+ "env_overrides": []
+}

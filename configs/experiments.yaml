@@ -5,6 +5,7 @@ seeds:
   obs_model_calibration: [2000, 2600] # 10x10 (m,mu) grid x 6 seeds: observation + success models
   dev: [3000, 3400]                   # tune lambdas / fixed correction / stopping thresholds
   test: [5000, 6000]                  # final evaluation only, run once after freezing
+  success_model_calibration: [7000, 7800]  # random (m, mu, F, L) corrected attempts
 
 # Physical condition ranges (uniform). H labels are for evaluation only.
 conditions:

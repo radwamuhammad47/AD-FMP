@@ -16,6 +16,7 @@ block:
   init_xy_noise: 0.02               # uniform +- (m)
   init_yaw_noise: 0.25              # uniform +- (rad)
   max_grip_force: 40.0              # N per finger; above this the object counts as damaged (known object spec)
+  damage_min_duration: 0.03         # s the contact force must stay above max_grip_force to count as damage
 
 robot:
   home_q: [0.0, 0.0, 0.0, -2.2, 0.0, 2.2, 0.785398]

@@ -30,3 +30,9 @@
   Bring-up fixes: gentle 1 s set-down from the *commanded* target (snapping to the measured pose dropped sagging heavy blocks); window-averaged features; ramp slip detection on a 50 ms moving average (single 1 mm-noise samples fired on noise).
 - Observation model calibration: 10×10 (m, μ) grid × 6 seeds × 7 segments = 4200 sims (seeds 2000–2599). 0 reflexes, 0 damage events, max contact force 35.8 N.
 - In-sample sanity check (optimistic, calibration data) of the MAP hypothesis after passive + one probe: passive-only H1 0.98 / H2 0.57 / H3 0.52; +weigh_firm H2/H3 0.88; +slip_ramp 0.91 overall; the control probe squeeze_only adds nothing (0.566 vs 0.562). This matches the predicted identifiability structure. Held-out evaluation pending.
+
+## 2026-10-21: Correction layer + agents + pilot
+- Success model (800 sims, seeds 7000–7799): hold boundary log(2μF/mg) > 0.04 (sharp); height error = −12.3 mm/kg·(m − L), σ 0.19 mm for clean holds.
+  Design change v0.3: damage = > 40 N sustained ≥ 30 ms (single-step edge spikes during slips are not crushing).
+- Corrector v1 (point estimates) failed when μ̂ was slightly overestimated (28.4 N chosen, 29.5 N needed). Corrector v2 optimises (F, L) per hypothesis under the conditional posterior (smallest F among near-ties).
+- Pilot1 (dev, n = 12): B 0.42–0.58, D 0.42–1.0, C/E/E_fixedprobe/F/G 1.0 on H1–H3. Pre-registered addendum v0.4 records predictions and the fragile-object scenario before tuning.

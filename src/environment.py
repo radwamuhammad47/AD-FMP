@@ -189,6 +189,7 @@ class FR3LiftEnv:
         self.a_des = np.zeros(3)
         self.R_des = d.site_xmat[self.tcp_sid].reshape(3, 3).copy()
         self.rng = rng
+        self._over_k = 0
         self.stats = {"peak_grip_force": 0.0, "peak_ext_force": 0.0, "damaged": False,
                       "workspace_violation": False}
         # settle the block and the controller
@@ -323,7 +324,10 @@ class FR3LiftEnv:
         gf = self.contact_grip_force()
         self.stats["peak_grip_force"] = max(self.stats["peak_grip_force"], gf)
         self.stats["peak_ext_force"] = max(self.stats["peak_ext_force"], float(np.linalg.norm(st.f_ext_filt)))
-        if gf > self.cfg["block"]["max_grip_force"]:
+        # damage = contact force above the object's limit sustained for >= damage_min_duration
+        # (single-step spikes when a pad slides off the block edge during a slip are not crushing)
+        self._over_k = self._over_k + 1 if gf > self.cfg["block"]["max_grip_force"] else 0
+        if self._over_k * self.ctrl_dt >= self.cfg["block"]["damage_min_duration"] - 1e-9:
             self.stats["damaged"] = True
 
     # ------------------------------------------------------------------ sensing

@@ -15,7 +15,8 @@ Pick a 5×5×6 cm block (initial xy ±2 cm, yaw ±0.25 rad) and lift it 0.15 m. 
 1. The policy completes its hold phase within the episode time budget (25 s, including probes and retries).
 2. Over the final 1 s of the hold, |object height − 0.15 m| ≤ 5 mm (precision lift, e.g. for hand-over or shelf placement).
 3. The collision reflex is not latched at the end of the episode.
-4. The per-finger contact force never exceeded the object's allowed grip force (40 N). Exceeding it is counted as **damage = harmful intervention**.
+4. The per-finger contact force never exceeded the object's allowed grip force (40 N) for ≥ 30 ms. That counts as **damage = harmful intervention**; peak force is reported separately.
+   *Change log v0.3 (before any method evaluation):* "never exceeded" → "not for ≥ 30 ms". Success-model calibration showed that 10% of failed (slipping) grasps produce single-step (10 ms) spikes up to 46 N when a pad slides off the block edge. Held grasps never exceeded the limit.
 
 ## Hidden physical changes
 | Hypothesis | Dev / calibration range | Held-out "unseen" range |
@@ -47,3 +48,10 @@ The diagnosis, probe selector and corrector receive only `env.observe()`: noisy 
 A frozen only · B fixed correction (calibrated on dev) · C random safe probes + diagnosis · D passive diagnosis (failed-attempt data only) · E active probe selection (EIG − costs) · F oracle (m, μ given) · G classical payload sysID (fixed firm-grip weigh + least-squares mass, fixed max-safe grip).
 
 All weights, thresholds and correction rules are calibrated on dev seeds and then frozen before the test seeds are run.
+
+## Pre-registered addendum v0.4 (written after the n=12 dev pilot, before tuning or any test run)
+**Pilot observation (dev, n = 12/cell, untuned).** Once corrections are optimised under the posterior, the fixed probe (weigh_firm), the classical payload-ID baseline G (weigh → L = m̂, grip = 35 N) and active probing all reach 12/12 on H1–H3. Passive diagnosis confuses H2 and H3 (it configures a heavy payload for a light, slippery block).
+**Interpretation (to be tested).** In the robust-object task the maximum safe grip (35 N) costs nothing, so knowing μ has no decision value and G is near-optimal. The only remaining advantage of active selection is skipping unnecessary probes (time).
+**Prediction 1 (robust objects, max grip 35 N):** E_active ≈ E_fixedprobe ≈ G_sysid on success (difference < 5 pp). E_active uses fewer probes and less time than the fixed probe, G and C_random. E_active > D_passive on H2/H3. All diagnosis methods > B_fixed.
+**Scenario 2, fragile objects (pre-registered).** Same hidden changes, but the object's known grip limit is 20 N (damage ≥ 20 N for 30 ms). Probes and corrections are restricted to ≤ 18 N, so "maximum grip" no longer covers every friction value. **Prediction 2:** here the grip decision depends on m/μ. Diagnosis that resolves m/μ (slip/weigh information) should outperform G_sysid's fixed max grip on avoiding damage/drops. Where m/μ is infeasible (F_req > 18 N), the correct action is a safe stop (abort), which is counted separately from harmful failures.
+**Ablation (loose tolerance ±15 mm):** the payload setting stops mattering. Prediction: D_passive ≈ E_active and the advantage of diagnosis shrinks.
