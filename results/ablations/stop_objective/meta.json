@@ -1,0 +1,83 @@
+{
+ "args": {
+  "split": "test",
+  "conditions": "dev:H4_nominal,dev:H1_heavy,dev:H2_slippery,dev:H3_both,unseen2:H1_heavy",
+  "methods": "E_active@adaptive_stop,E_active@eig_only",
+  "n": 100,
+  "seed_offset": 700,
+  "methods_config": "configs/ablations_v3.yaml",
+  "override": [],
+  "env_override": [],
+  "out": "results/ablations/stop_objective",
+  "procs": 12
+ },
+ "policy_checksum": "c154ea759a56d953",
+ "n_episodes": 1000,
+ "wall_s": 266.9,
+ "methods_config": {
+  "common": {
+   "max_probes": 3,
+   "abort_below": 0.1,
+   "temperature": 2.0,
+   "stop_expected_success": 0.9,
+   "robust_stop": true
+  },
+  "B_fixed": {
+   "fixed_grip": 35.0,
+   "fixed_load": 1.35
+  },
+  "E_active": {
+   "objective": "voi",
+   "lambdas": {
+    "time": 0.005,
+    "risk": 1.0,
+    "disruption": 0.02
+   },
+   "min_score": 0.0,
+   "n_mc": 32
+  },
+  "E_fixedprobe": {
+   "fixed_probe": "weigh_firm"
+  },
+  "E_active@noforce": {
+   "use_force": false,
+   "monitor_calibration": "results/monitor/calibration_slip-track.json",
+   "monitor_features": [
+    "slip",
+    "track"
+   ]
+  },
+  "D_passive@noforce": {
+   "use_force": false,
+   "monitor_calibration": "results/monitor/calibration_slip-track.json",
+   "monitor_features": [
+    "slip",
+    "track"
+   ]
+  },
+  "E_fixedprobe@noforce": {
+   "use_force": false,
+   "monitor_calibration": "results/monitor/calibration_slip-track.json",
+   "monitor_features": [
+    "slip",
+    "track"
+   ]
+  },
+  "E_fixedprobe@wrongdiag": {
+   "wrong_diagnosis": true
+  },
+  "E_active@adaptive_stop": {
+   "stop_rule": "adaptive"
+  },
+  "E_active@eig_only": {
+   "objective": "eig",
+   "lambdas": {
+    "time": 0.0,
+    "risk": 0.0,
+    "disruption": 0.0
+   }
+  }
+ },
+ "overrides": [],
+ "env_overrides": []
+}

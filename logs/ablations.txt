@@ -1,0 +1,111 @@
+start results/ablations/force_cheap 21:57:35
+2500 episodes in 398.1 s -> results/ablations/force_cheap
+                                         success  n_probes    time  damage
+condition        method                                                   
+dev:H4_nominal   D_passive                  0.97      0.00   6.871     0.0
+                 D_passive@noforce          1.00      0.00   6.842     0.0
+                 E_fixedprobe               1.00      0.03   6.988     0.0
+                 E_fixedprobe@noforce       1.00      0.02   6.921     0.0
+                 E_fixedprobe@wrongdiag     1.00      0.03   6.988     0.0
+dev:H1_heavy     D_passive                  1.00      0.00  11.993     0.0
+                 D_passive@noforce          1.00      0.00  11.985     0.0
+                 E_fixedprobe               1.00      1.00  15.903     0.0
+                 E_fixedprobe@noforce       1.00      1.00  15.895     0.0
+                 E_fixedprobe@wrongdiag     1.00      1.00  15.903     0.0
+dev:H2_slippery  D_passive                  0.20      0.00  11.929     0.0
+                 D_passive@noforce          0.06      0.00  11.912     0.0
+                 E_fixedprobe               1.00      0.97  15.721     0.0
+                 E_fixedprobe@noforce       1.00      0.97  15.705     0.0
+                 E_fixedprobe@wrongdiag     0.03      0.97  15.721     0.0
+dev:H3_both      D_passive                  0.86      0.00  12.087     0.0
+                 D_passive@noforce          0.96      0.00  12.070     0.0
+                 E_fixedprobe               0.96      1.00  15.997     0.0
+                 E_fixedprobe@noforce       0.96      1.00  15.980     0.0
+                 E_fixedprobe@wrongdiag     0.00      1.00  15.997     0.0
+unseen2:H1_heavy D_passive                  0.00      0.00  11.992     0.0
+                 D_passive@noforce          0.00      0.00  11.984     0.0
+                 E_fixedprobe               1.00      1.00  15.902     0.0
+                 E_fixedprobe@noforce       1.00      1.00  15.894     0.0
+                 E_fixedprobe@wrongdiag     1.00      1.00  15.902     0.0
+done  results/ablations/force_cheap 22:04:13
+start results/ablations/force_active 22:04:13
+1000 episodes in 269.6 s -> results/ablations/force_active
+                                   success  n_probes    time  damage
+condition        method                                             
+dev:H4_nominal   E_active             1.00      0.03   7.002     0.0
+                 E_active@noforce     1.00      0.00   6.842     0.0
+dev:H1_heavy     E_active             1.00      1.00  15.927     0.0
+                 E_active@noforce     1.00      1.00  15.907     0.0
+dev:H2_slippery  E_active             1.00      0.96  15.782     0.0
+                 E_active@noforce     1.00      0.97  15.849     0.0
+dev:H3_both      E_active             0.96      1.02  16.114     0.0
+                 E_active@noforce     0.96      1.01  16.050     0.0
+unseen2:H1_heavy E_active             1.00      1.00  15.927     0.0
+                 E_active@noforce     1.00      1.00  15.968     0.0
+done  results/ablations/force_active 22:08:43
+start results/ablations/stop_objective 22:08:43
+1000 episodes in 266.9 s -> results/ablations/stop_objective
+                                         success  n_probes    time  damage
+condition        method                                                   
+dev:H4_nominal   E_active@adaptive_stop     1.00      0.03   7.002     0.0
+                 E_active@eig_only          1.00      0.03   7.030     0.0
+dev:H1_heavy     E_active@adaptive_stop     1.00      1.00  15.927     0.0
+                 E_active@eig_only          1.00      1.79  19.660     0.0
+dev:H2_slippery  E_active@adaptive_stop     1.00      0.96  15.782     0.0
+                 E_active@eig_only          1.00      1.28  17.831     0.0
+dev:H3_both      E_active@adaptive_stop     0.96      1.02  16.114     0.0
+                 E_active@eig_only          0.96      2.10  20.709     0.0
+unseen2:H1_heavy E_active@adaptive_stop     1.00      1.00  15.927     0.0
+                 E_active@eig_only          0.89      1.96  20.242     0.0
+done  results/ablations/stop_objective 22:13:11
+start results/ablations/noisy 22:13:11
+2000 episodes in 424.2 s -> results/ablations/noisy
+                               success  n_probes    time  damage
+condition        method                                         
+dev:H4_nominal   D_passive        0.80      0.00  12.191     0.0
+                 E_fixedprobe     1.00      0.98  16.023     0.0
+                 E_active         1.00      0.53  14.286     0.0
+                 G_sysid          1.00      0.98  16.023     0.0
+dev:H1_heavy     D_passive        0.86      0.00  11.962     0.0
+                 E_fixedprobe     0.99      1.00  15.860     0.0
+                 E_active         0.98      1.11  16.343     0.0
+                 G_sysid          0.97      1.00  15.860     0.0
+dev:H2_slippery  D_passive        0.50      0.00  12.020     0.0
+                 E_fixedprobe     1.00      1.00  15.930     0.0
+                 E_active         1.00      0.99  15.913     0.0
+                 G_sysid          1.00      1.00  15.930     0.0
+dev:H3_both      D_passive        0.53      0.00  12.015     0.0
+                 E_fixedprobe     0.94      1.00  15.925     0.0
+                 E_active         0.95      1.18  16.657     0.0
+                 G_sysid          0.93      1.00  15.925     0.0
+unseen2:H1_heavy D_passive        0.00      0.00  11.960     0.0
+                 E_fixedprobe     0.97      1.00  15.870     0.0
+                 E_active         0.97      1.06  16.121     0.0
+                 G_sysid          1.00      1.00  15.870     0.0
+done  results/ablations/noisy 22:20:15
+start results/ablations/loose_tol 22:20:15
+2000 episodes in 311.2 s -> results/ablations/loose_tol
+                               success  n_probes    time  damage
+condition        method                                         
+dev:H4_nominal   B_fixed          1.00      0.00   6.871     0.0
+                 D_passive        1.00      0.00   6.871     0.0
+                 E_fixedprobe     1.00      0.03   6.988     0.0
+                 E_active         1.00      0.00   6.871     0.0
+dev:H1_heavy     B_fixed          1.00      0.00  11.993     0.0
+                 D_passive        1.00      0.00  11.993     0.0
+                 E_fixedprobe     1.00      1.00  15.903     0.0
+                 E_active         1.00      0.00  11.993     0.0
+dev:H2_slippery  B_fixed          1.00      0.00  11.929     0.0
+                 D_passive        1.00      0.00  11.929     0.0
+                 E_fixedprobe     1.00      0.97  15.721     0.0
+                 E_active         1.00      0.04  12.085     0.0
+dev:H3_both      B_fixed          0.97      0.00  12.087     0.0
+                 D_passive        0.96      0.00  12.087     0.0
+                 E_fixedprobe     0.95      1.00  15.997     0.0
+                 E_active         0.96      0.04  12.243     0.0
+unseen2:H1_heavy B_fixed          1.00      0.00  11.992     0.0
+                 D_passive        1.00      0.00  11.992     0.0
+                 E_fixedprobe     1.00      1.00  15.902     0.0
+                 E_active         1.00      0.00  11.992     0.0
+done  results/ablations/loose_tol 22:25:27
+ABLATIONS_DONE

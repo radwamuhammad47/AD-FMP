@@ -1,0 +1,81 @@
+{
+ "args": {
+  "split": "test",
+  "conditions": "dev:H3_both",
+  "methods": "B_fixed,D_passive,E_active,E_fixedprobe,G_sysid",
+  "n": 100,
+  "seed_offset": 600,
+  "methods_config": "results/frozen/methods_fragile.yaml",
+  "override": [],
+  "env_override": [
+   "block.max_grip_force=20"
+  ],
+  "out": "results/test/fragile_H3_metriccheck",
+  "procs": 12
+ },
+ "policy_checksum": "c154ea759a56d953",
+ "n_episodes": 500,
+ "wall_s": 86.9,
+ "methods_config": {
+  "common": {
+   "max_probes": 3,
+   "abort_below": 0.1,
+   "temperature": 2.0,
+   "stop_expected_success": 0.9,
+   "robust_stop": true,
+   "f_max": 18.0,
+   "probes": [
+    "weigh_18",
+    "weigh_18_heavyload",
+    "weigh_mid",
+    "relift_nominal",
+    "slip_ramp_18",
+    "squeeze_18"
+   ],
+   "obs_raw": [
+    "results/obs_model/raw.csv",
+    "results/obs_model/raw_fragile.csv"
+   ]
+  },
+  "B_fixed": {
+   "fixed_grip": 18.0,
+   "fixed_load": 0.85
+  },
+  "E_active": {
+   "objective": "voi",
+   "lambdas": {
+    "time": 0.005,
+    "risk": 1.0,
+    "disruption": 0.02
+   },
+   "min_score": 0.0,
+   "probes": [
+    "weigh_18",
+    "weigh_18_heavyload",
+    "weigh_mid",
+    "relift_nominal",
+    "slip_ramp_18",
+    "squeeze_18"
+   ],
+   "n_mc": 32
+  },
+  "E_fixedprobe": {
+   "fixed_probe": "weigh_18"
+  },
+  "G_sysid": {
+   "sysid_probe": "weigh_18"
+  },
+  "E_active@eig": {
+   "objective": "eig",
+   "lambdas": {
+    "time": 0.1,
+    "risk": 1.0,
+    "disruption": 0.1
+   }
+  }
+ },
+ "overrides": [],
+ "env_overrides": [
+  "block.max_grip_force=20"
+ ]
+}

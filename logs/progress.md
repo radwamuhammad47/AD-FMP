@@ -41,3 +41,10 @@
 - v1 test (pre-registered, seeds 5000–5199, 12,800 episodes): E_active = E_fixedprobe = G_sysid ≈ oracle on the known ranges. E_active ≫ D_passive (H2 1.00 vs 0.18) and ≫ B_fixed (H2 1.00 vs 0.035). **But** on unseen H1, E_active scored 0.48 vs 1.00 (fixed probe). M4 not met.
 - v2 (prior-robust stopping, seeds 5200–5399): still 0.57 vs 1.00 on unseen H1. Diagnosis: the label-level EIG objective cannot value magnitude information inside a settled hypothesis.
 - v3 (VOI objective) under dev tuning; to be tested on seeds 5400–5599 + unseen2.
+
+## 2026-10-21: v3, fragile, ablations, crash recovery
+- v3 (VOI objective, seeds 5400–5499): E_active = E_fixedprobe on every condition including unseen2 (1.00 vs 1.00), ≈1 probe per episode, ≫ D_passive.
+- Fragile scenario (grip ≤ 18 N, seeds 5600–5699): no success advantage for active over the fixed probe. Diagnosis-based methods safe-stop in infeasible H3 (harm 0.00–0.02) whereas friction-blind sysID / fixed correction are harmful (0.34 / 0.35: reflexes + 8–11% damage). The EIG variant again fails on unseen2 heavy (0.02).
+- PC/session crash during the first ablation attempt (22 workers, ~700 MB each, BLAS oversubscription, load 164). Orphaned workers were killed, with no results lost. Ablations re-run resumably with 12 workers, 1 BLAS thread, nice 10 (28 min total).
+- Ablations (seeds 5700–5799): wrong diagnosis H2 1.00→0.03, H3 0.96→0.00. No-force: unchanged (sag carries the mass info). Adaptive = fixed stopping. EIG-only: +0.3–1.1 probes, +4 s, unseen2 0.89. Loose tolerance: all methods succeed and VOI-active stops probing (12.0 s vs 15.9 s). 3× noise: nominal false alarms 98%; the fixed probe probes 98% of them, E_active 53% (both 1.00 success).
+- Metric bug found and fixed: drop_from_height counted intentional set-downs after late alarms. It now requires > 2 cm slip relative to the fingers. Noisy chunk re-run (success identical); fragile H3 spot-check unchanged.

@@ -61,12 +61,14 @@ def run_episode(env, agent, mass: float, friction: float, seed: int, keep_trace:
     trace = pd.DataFrame(rows, columns=["t", "attempt", "phase", "obj_h", "tcp_z", "target_z", "f_ext_z",
                                         "grip_cmd", "load_cfg", "reflex", "contact_force"])
     res = task_success(trace, env, agent)
-    # harmful-event bookkeeping: an object lifted > 5 cm that ends < 2 cm without being set down
+    # harmful-event bookkeeping: a drop = the object, after being lifted > 5 cm, slips > 2 cm relative
+    # to the fingers (an intentional set-down moves object and fingers together and is not a drop)
     drop = False
     for _, g in trace.groupby("attempt"):
         if len(g) and g.obj_h.max() > 0.05:
-            after = g.obj_h.iloc[int(np.argmax(g.obj_h.values)):]
-            drop = drop or bool((after < 0.02).any())
+            k = int(np.argmax(g.obj_h.values))
+            rel = (g.tcp_z.values - g.obj_h.values)[k:]
+            drop = drop or bool((rel - rel[0] > 0.02).any())
     res["drop_from_height"] = drop
     res.update({"method": agent.name, "seed": seed, "mass": mass, "friction": friction,
                 "policy_checksum": policy_checksum(), "sim_time": env.t, "wall_time": time.time() - wall,
