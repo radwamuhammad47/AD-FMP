@@ -27,7 +27,7 @@ robot:
   workspace_min: [0.25, -0.35, 0.0]
   workspace_max: [0.75,  0.35, 0.60]
   # Emulates franka setCollisionBehavior: reflex when |measured - modeled| external force exceeds threshold.
-  reflex_force_threshold: 10.0                      # N (sensitive collision-detection setting)
+  reflex_force_threshold: 20.0                      # N (libfranka-example-like; 10 N tripped on ordinary payload mismatch, see docs)
   reflex_filter_tau: 0.05                           # s low-pass on the external-force estimate
 
 gripper:                    # emulates Franka Hand grasp(width, speed, force) / move(width, speed)

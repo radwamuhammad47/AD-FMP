@@ -124,6 +124,8 @@ class FrozenLiftPolicy:
 
 def apply_action(env, a: Action):
     """Send an Action to the simulated robot."""
+    if a.info.get("clear_reflex"):
+        env.clear_reflex()                      # like franka automaticErrorRecovery()
     env.set_target(a.target_pos, a.yaw)
     if a.grip_mode == "move":
         env.grip_move(a.grip_width)

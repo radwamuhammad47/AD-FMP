@@ -23,3 +23,10 @@
 - Unnecessary alarms: "mild" condition (m 0.8–1.2, μ 0.3–0.7) alarmed on 11/11 frozen successes. These are real model mismatches, but an intervention there would be unnecessary. This is tracked as a metric.
 - Alarm features: heavy → track (100%); slippery/combined → force ≈60%, slip ≈30%, track ≈9% (similar patterns, so passive H2 vs H3 is ambiguous as predicted).
 - Outputs: results/monitor/{calibration.json, detection.csv, summary.json}, logs/monitor_calibration_output.txt
+
+## 2026-10-21: Probes + observation model (toward Milestone 3)
+- Design change v0.2 (before any method evaluation): reflex threshold 10 → 20 N (docs/experiment_design.md change log).
+- Probe library (src/probes.py): weigh_firm, weigh_firm_heavyload, weigh_mid, relift_nominal, slip_ramp, squeeze_only (control).
+  Bring-up fixes: gentle 1 s set-down from the *commanded* target (snapping to the measured pose dropped sagging heavy blocks); window-averaged features; ramp slip detection on a 50 ms moving average (single 1 mm-noise samples fired on noise).
+- Observation model calibration: 10×10 (m, μ) grid × 6 seeds × 7 segments = 4200 sims (seeds 2000–2599). 0 reflexes, 0 damage events, max contact force 35.8 N.
+- In-sample sanity check (optimistic, calibration data) of the MAP hypothesis after passive + one probe: passive-only H1 0.98 / H2 0.57 / H3 0.52; +weigh_firm H2/H3 0.88; +slip_ramp 0.91 overall; the control probe squeeze_only adds nothing (0.566 vs 0.562). This matches the predicted identifiability structure. Held-out evaluation pending.

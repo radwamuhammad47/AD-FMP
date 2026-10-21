@@ -53,7 +53,8 @@ def residuals(obs: dict, ref: dict) -> dict:
     f_pred = 0.0 if lifted else -ref["load_cfg"] * G
     return {"slip": d_tcp - d_obj,
             "force": obs["f_ext"][2] - f_pred,
-            "track": obs["ee_target"][2] - obs["ee_pos"][2]}
+            "track": obs["ee_target"][2] - obs["ee_pos"][2],
+            "dobj": d_obj}                      # logged only; not a monitored feature
 
 
 @dataclass

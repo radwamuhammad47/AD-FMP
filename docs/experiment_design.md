@@ -4,7 +4,8 @@
 Simulated Franka Research 3 + Franka Hand (MuJoCo 3.16, Menagerie models, see `assets/menagerie/ATTRIBUTION.md`).
 The simulated robot exposes the FR3 deployment interface:
 - Cartesian impedance control (K_xyz = 800 N/m) with model-based gravity compensation **including a configured payload** (`set_load`, like `franka::Robot::setLoad`).
-- A collision reflex. Motion aborts if the estimated external force exceeds 10 N, where the estimate is the wrist force minus the force predicted from the configured payload, low-pass filtered with τ = 50 ms. This is like `setCollisionBehavior` with sensitive thresholds.
+- A collision reflex. Motion aborts if the estimated external force exceeds 20 N, where the estimate is the wrist force minus the force predicted from the configured payload, low-pass filtered with τ = 50 ms. This is like `setCollisionBehavior`.
+  *Change log v0.2 (made before any method was evaluated):* 10 N → 20 N. With 10 N, an ordinary payload mismatch (1.35 kg block, 0.5 kg configured → 8.3 N) plus contact transients tripped the reflex continuously while lowering, and configuring a payload > 1 kg on a resting object tripped it immediately. Mass therefore matters mainly through the precision criterion (sag ≈ 8 mm/kg).
 - Franka Hand `move(width)` / `grasp(force)`. Grasp closes at 5 cm/s, detects contact, then ramps to the commanded force (max 70 N).
 
 ## Task (frozen base policy)
@@ -27,7 +28,7 @@ Pick a 5×5×6 cm block (initial xy ±2 cm, yaw ±0.25 rad) and lift it 0.15 m. 
 ## Physics facts that shape the study (measured, `logs/physics_validation_raw.txt`, frozen-policy map)
 - Slip threshold F_slip ≈ κ·m·g/(2μ) with κ ≈ 0.93 (noslip solver on, no creep).
   → Grip-force decisions depend only on the **ratio m/μ**.
-- Payload sag ≈ (m − m_cfg)·g / 800 N/m ≈ 8 mm/kg, and reflex if |m − m_cfg|·g (+ inertial) > 10 N.
+- Payload sag ≈ (m − m_cfg)·g / 800 N/m ≈ 8 mm/kg; reflex only if |m − m_cfg|·g (+ inertial) > 20 N.
   → Payload decisions depend on **m alone**.
 - A failed nominal lift (slip at 8 N) reveals only a lower bound on m/μ. Passive evidence therefore **cannot** separate H1-with-slip, H2 and H3. Separating them requires a probe that holds the object, such as a firm-grip micro-lift that weighs it.
 
@@ -37,7 +38,7 @@ Pick a 5×5×6 cm block (initial xy ±2 cm, yaw ±0.25 rad) and lift it 0.15 m. 
 - No single fixed correction is correct for all of H1–H3, so selection value is plausible. **Whether active diagnosis beats a fixed "weigh then correct" probe is an open question** and is tested directly.
 
 Planned ablations that *remove* decision value, where we predict diagnosis does **not** pay:
-(a) a loose height tolerance (±15 mm), and (b) a high reflex threshold (20 N).
+(a) a loose height tolerance (±15 mm), where the payload setting no longer matters, and (b) a correction set restricted to grip force only.
 
 ## Information boundary
 The diagnosis, probe selector and corrector receive only `env.observe()`: noisy object pose (σ = 1 mm), TCP pose, gripper width, external-force estimate (σ = 0.3 N), commanded torques, and their own commands. True m and μ are available only to the evaluation code and to the oracle baseline F.
