@@ -239,7 +239,11 @@ class DiagnosticAgent:
                 return self._start_probe(str(self.rng.choice(cands)), obs)
             return self._start_retry(corr, obs, "no correction expected to succeed")
         if mode == "E_active":
-            name, sc = self.selector.select(self.belief, self.rng)
+            sel_belief = self.belief
+            if self.p.get("robust_stop") and corr is not None and \
+                    self.decision_info.get("robust_expected_success", 1.0) < max(info["expected_success"].values()):
+                sel_belief = self.alt_belief          # plan probes on the more pessimistic belief (v3)
+            name, sc = self.selector.select(sel_belief, self.rng)
             ok = {n: v for n, v in sc.items() if self._can_probe(n, obs)}
             if ok:
                 name = max(ok, key=lambda k: ok[k]["score"])

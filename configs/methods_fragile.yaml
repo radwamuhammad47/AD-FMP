@@ -1,0 +1,34 @@
+# Fragile-object scenario (object grip limit 20 N; probes/corrections <= 18 N).
+# Env override at run time: block.max_grip_force=20. TUNE entries are set on dev only.
+common:
+  max_probes: 3
+  abort_below: 0.1
+  temperature: 2.0
+  stop_expected_success: 0.9
+  robust_stop: true
+  f_max: 18.0
+  probes: &id001
+  - weigh_18
+  - weigh_18_heavyload
+  - weigh_mid
+  - relift_nominal
+  - slip_ramp_18
+  - squeeze_18
+  obs_raw:
+  - results/obs_model/raw.csv
+  - results/obs_model/raw_fragile.csv
+B_fixed:
+  fixed_grip: TUNE
+  fixed_load: TUNE
+E_active:
+  objective: eig
+  lambdas:
+    time: 0.1
+    risk: 1.0
+    disruption: 0.1
+  min_score: 0.0
+  probes: *id001
+E_fixedprobe:
+  fixed_probe: TUNE
+G_sysid:
+  sysid_probe: weigh_18

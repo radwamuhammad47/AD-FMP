@@ -36,3 +36,8 @@
   Design change v0.3: damage = > 40 N sustained ≥ 30 ms (single-step edge spikes during slips are not crushing).
 - Corrector v1 (point estimates) failed when μ̂ was slightly overestimated (28.4 N chosen, 29.5 N needed). Corrector v2 optimises (F, L) per hypothesis under the conditional posterior (smallest F among near-ties).
 - Pilot1 (dev, n = 12): B 0.42–0.58, D 0.42–1.0, C/E/E_fixedprobe/F/G 1.0 on H1–H3. Pre-registered addendum v0.4 records predictions and the fragile-object scenario before tuning.
+
+## 2026-10-21: Main tests
+- v1 test (pre-registered, seeds 5000–5199, 12,800 episodes): E_active = E_fixedprobe = G_sysid ≈ oracle on the known ranges. E_active ≫ D_passive (H2 1.00 vs 0.18) and ≫ B_fixed (H2 1.00 vs 0.035). **But** on unseen H1, E_active scored 0.48 vs 1.00 (fixed probe). M4 not met.
+- v2 (prior-robust stopping, seeds 5200–5399): still 0.57 vs 1.00 on unseen H1. Diagnosis: the label-level EIG objective cannot value magnitude information inside a settled hypothesis.
+- v3 (VOI objective) under dev tuning; to be tested on seeds 5400–5599 + unseen2.

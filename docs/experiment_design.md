@@ -62,3 +62,9 @@ All weights, thresholds and correction rules are calibrated on dev seeds and the
 **v2 change (no new tuned parameters).** Prior-robust stopping. A second belief with a uniform log-space prior is updated with the same observations. Probing stops only if the chosen correction's expected success is ≥ 0.9 under **both** priors. It applies to E_active and C_random (same stopping rule). Dev check: H1/H2/H3 = 1.00/1.00/0.975 (unchanged).
 **Also in v2:** the oracle performs a safe stop when the required grip exceeds the limit, and the harm logging adds drop-from-height and reflex counts.
 **Prediction:** v2 E_active ≈ fixed probe on unseen H1. If it still loses, the adaptive skip-probing advantage does not survive distribution shift in this task.
+
+### v2 result (seeds 5200–5399) and diagnosis
+Prediction failed. On unseen H1, E_active scored 0.57 vs 1.00 for the fixed probe / sysID (paired diff −0.43 [−0.50, −0.37], McNemar p < 1e-10). The robust check *did* engage (uniform-prior E[S] = 0.62 < 0.9). But every probe's EIG − cost was ≤ 0: EIG is measured on the hypothesis **label**, which was already settled (P(H1) ≈ 0.95), while the decision depends on the **magnitude** of the mass inside H1. **Root cause: a label-level information objective misaligned with the decision**, not uninformative probes.
+
+## v3 (post-hoc; dev-tuned; evaluated on fresh test seeds 5400–5599 and on a new unseen set `unseen2`)
+E_active with the decision-aware objective (VOI = expected gain in the best correction's success probability, minus costs), planned on the more pessimistic of the two beliefs, with prior-robust stopping. λ_time is tuned on dev seeds over the dev ranges and the old "unseen" ranges, which are now validation data for v3. `unseen2` (m 1.70–1.85, μ 0.13–0.15, mild 0.6–0.8 / 0.35–0.5) was defined before any v3 result was seen.

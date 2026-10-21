@@ -1,0 +1,17 @@
+method,condition,relift_nominal,slip_ramp,squeeze_only,weigh_firm,weigh_firm_heavyload,weigh_mid
+C_random,dev:H1_heavy,41,46,46,43,51,69
+C_random,dev:H2_slippery,56,51,69,55,68,79
+C_random,dev:H3_both,73,60,86,83,74,101
+C_random,dev:H4_nominal,0,0,0,0,1,0
+C_random,unseen:H1_heavy,40,44,49,42,50,69
+C_random,unseen:H2_slippery,49,51,64,58,59,75
+C_random,unseen:H3_both,97,66,115,103,97,118
+C_random,unseen:mild,45,43,52,43,56,69
+E_active,dev:H1_heavy,0,0,0,0,0,7
+E_active,dev:H2_slippery,0,0,0,66,77,52
+E_active,dev:H3_both,0,0,0,63,78,59
+E_active,dev:H4_nominal,0,0,0,0,1,0
+E_active,unseen:H1_heavy,1,0,0,0,0,7
+E_active,unseen:H2_slippery,0,0,0,55,96,59
+E_active,unseen:H3_both,0,0,0,57,106,50
+E_active,unseen:mild,11,0,0,8,4,108

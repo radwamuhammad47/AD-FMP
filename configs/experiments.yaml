@@ -19,6 +19,11 @@ conditions:
     H2_slippery: {mass: [0.45, 0.55], friction: [0.15, 0.20]}
     H3_both:     {mass: [1.50, 1.70], friction: [0.15, 0.20]}
     mild:        {mass: [0.80, 1.20], friction: [0.30, 0.70]}   # in the gaps between hypothesis boxes
+  # Second unseen set, defined after the v1/v2 tests revealed the first "unseen" ranges (used for v3+ only).
+  unseen2:
+    H1_heavy:    {mass: [1.70, 1.85], friction: [0.70, 0.90]}
+    H2_slippery: {mass: [0.45, 0.55], friction: [0.13, 0.15]}
+    mild:        {mass: [0.60, 0.80], friction: [0.35, 0.50]}
 
 # Region definition that maps (m, mu) to a hypothesis label (used for scoring and for the
 # hypothesis-level posterior). Thresholds sit between the nominal and changed ranges.

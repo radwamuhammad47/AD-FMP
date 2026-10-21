@@ -66,6 +66,7 @@ def make_agent(method, env, truth, seed):
     model = get_model(params)
     if base == "E_active":
         sel = ProbeSelector(model, G_["sm"], params["lambdas"], objective=params.get("objective", "eig"),
+                            n_mc=params.get("n_mc", 128),
                             probes=params.get("probes"), f_max=params.get("f_max", 35.0))
     ag = DiagnosticAgent(info, base, get_cal(params), model, G_["sm"], sel, params, truth, seed)
     ag.name = method
