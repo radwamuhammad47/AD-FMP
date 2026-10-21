@@ -1,0 +1,97 @@
+{
+ "features": [
+  "slip",
+  "track"
+ ],
+ "threshold": 2.7017728723317167,
+ "conditions": {
+  "val_H4_nominal": {
+   "n": 300,
+   "alarm_rate": 0.01,
+   "ci95": [
+    0.0034065567627181124,
+    0.028984004635062833
+   ],
+   "frozen_success": 1.0,
+   "median_delay_s": 2.309999999999951,
+   "alarm_rate_when_frozen_fails": null
+  },
+  "dev_H1_heavy": {
+   "n": 100,
+   "alarm_rate": 1.0,
+   "ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "frozen_success": 0.0,
+   "median_delay_s": 0.1599999999999966,
+   "alarm_rate_when_frozen_fails": 1.0
+  },
+  "dev_H2_slippery": {
+   "n": 100,
+   "alarm_rate": 0.98,
+   "ci95": [
+    0.9299868370580063,
+    0.9944981477650318
+   ],
+   "frozen_success": 0.03,
+   "median_delay_s": 0.23999999999999488,
+   "alarm_rate_when_frozen_fails": 1.0
+  },
+  "dev_H3_both": {
+   "n": 100,
+   "alarm_rate": 1.0,
+   "ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "frozen_success": 0.0,
+   "median_delay_s": 0.23999999999999488,
+   "alarm_rate_when_frozen_fails": 1.0
+  },
+  "unseen_H1_heavy": {
+   "n": 100,
+   "alarm_rate": 1.0,
+   "ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "frozen_success": 0.0,
+   "median_delay_s": 0.1499999999999968,
+   "alarm_rate_when_frozen_fails": 1.0
+  },
+  "unseen_H2_slippery": {
+   "n": 100,
+   "alarm_rate": 1.0,
+   "ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "frozen_success": 0.0,
+   "median_delay_s": 0.16999999999999638,
+   "alarm_rate_when_frozen_fails": 1.0
+  },
+  "unseen_H3_both": {
+   "n": 100,
+   "alarm_rate": 1.0,
+   "ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "frozen_success": 0.0,
+   "median_delay_s": 0.17999999999999616,
+   "alarm_rate_when_frozen_fails": 1.0
+  },
+  "unseen_mild": {
+   "n": 100,
+   "alarm_rate": 1.0,
+   "ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "frozen_success": 0.11,
+   "median_delay_s": 0.17999999999999616,
+   "alarm_rate_when_frozen_fails": 1.0
+  }
+ }
+}

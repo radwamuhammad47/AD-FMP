@@ -1,0 +1,9 @@
+features=('slip', 'track') threshold=2.70 (calibration episodes=200, nominal success=1.000)
+val_H4_nominal         n=300 alarm=0.010 [0.003,0.029] frozen_success=1.00 median_delay=2.309999999999951
+dev_H1_heavy           n=100 alarm=1.000 [0.963,1.000] frozen_success=0.00 median_delay=0.1599999999999966
+dev_H2_slippery        n=100 alarm=0.980 [0.930,0.994] frozen_success=0.03 median_delay=0.23999999999999488
+dev_H3_both            n=100 alarm=1.000 [0.963,1.000] frozen_success=0.00 median_delay=0.23999999999999488
+unseen_H1_heavy        n=100 alarm=1.000 [0.963,1.000] frozen_success=0.00 median_delay=0.1499999999999968
+unseen_H2_slippery     n=100 alarm=1.000 [0.963,1.000] frozen_success=0.00 median_delay=0.16999999999999638
+unseen_H3_both         n=100 alarm=1.000 [0.963,1.000] frozen_success=0.00 median_delay=0.17999999999999616
+unseen_mild            n=100 alarm=1.000 [0.963,1.000] frozen_success=0.11 median_delay=0.17999999999999616

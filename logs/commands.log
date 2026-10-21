@@ -2,3 +2,4 @@
 .venv/bin/python scripts/run_experiment.py --split test --seed-offset 200 --n 200 [8 conditions] [8 methods] --methods-config results/frozen/methods_robust_v2.yaml --out results/test/main_robust_v2
 v3 test: seeds 5400-5499 (offset 400, n 100), results/frozen/methods_robust_v3.yaml -> results/test/main_robust_v3
 fragile test: seeds 5600-5699, results/frozen/methods_fragile.yaml, env block.max_grip_force=20 -> results/test/fragile
+scripts/run_ablations.sh (seeds 5700-5799)
