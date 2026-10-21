@@ -1,0 +1,98 @@
+{
+ "features": [
+  "slip",
+  "force",
+  "track"
+ ],
+ "threshold": 3.2462413491403184,
+ "conditions": {
+  "val_H4_nominal": {
+   "n": 300,
+   "alarm_rate": 0.013333333333333334,
+   "ci95": [
+    0.005196877684679467,
+    0.03377606084644991
+   ],
+   "frozen_success": 1.0,
+   "median_delay_s": 0.12999999999999723,
+   "alarm_rate_when_frozen_fails": null
+  },
+  "dev_H1_heavy": {
+   "n": 100,
+   "alarm_rate": 1.0,
+   "ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "frozen_success": 0.0,
+   "median_delay_s": 0.1599999999999966,
+   "alarm_rate_when_frozen_fails": 1.0
+  },
+  "dev_H2_slippery": {
+   "n": 100,
+   "alarm_rate": 0.97,
+   "ci95": [
+    0.915479219195973,
+    0.9897456617765851
+   ],
+   "frozen_success": 0.03,
+   "median_delay_s": 0.25999999999999446,
+   "alarm_rate_when_frozen_fails": 1.0
+  },
+  "dev_H3_both": {
+   "n": 100,
+   "alarm_rate": 1.0,
+   "ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "frozen_success": 0.0,
+   "median_delay_s": 0.25999999999999446,
+   "alarm_rate_when_frozen_fails": 1.0
+  },
+  "unseen_H1_heavy": {
+   "n": 100,
+   "alarm_rate": 1.0,
+   "ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "frozen_success": 0.0,
+   "median_delay_s": 0.1599999999999966,
+   "alarm_rate_when_frozen_fails": 1.0
+  },
+  "unseen_H2_slippery": {
+   "n": 100,
+   "alarm_rate": 1.0,
+   "ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "frozen_success": 0.0,
+   "median_delay_s": 0.18999999999999595,
+   "alarm_rate_when_frozen_fails": 1.0
+  },
+  "unseen_H3_both": {
+   "n": 100,
+   "alarm_rate": 1.0,
+   "ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "frozen_success": 0.0,
+   "median_delay_s": 0.19499999999999584,
+   "alarm_rate_when_frozen_fails": 1.0
+  },
+  "unseen_mild": {
+   "n": 100,
+   "alarm_rate": 1.0,
+   "ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "frozen_success": 0.11,
+   "median_delay_s": 0.19499999999999584,
+   "alarm_rate_when_frozen_fails": 1.0
+  }
+ }
+}

@@ -1,9 +1,9 @@
 frozen policy outcome (2 seeds) and height error mm; rows mass kg, cols mu
 mass\mu         0.9         0.8         0.6        0.45         0.3        0.25         0.2        0.15
-   0.50 ok/ok(   0) ok/ok(   0) ok/ok(   0) ok/ok(   0)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)
-   0.80 ok/ok(   3) ok/ok(   3) ok/ok(   3)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   R/D( 150)
+   0.50 ok/ok(   0) ok/ok(   0) ok/ok(   0) ok/ok(   0)   D/D( 150)   D/R( 150)   R/D( 150)   D/D( 150)
+   0.80 ok/ok(   4) ok/ok(   4) ok/ok(   4)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)
    1.00   H/H(   6)   H/H(   6)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)
-   1.20   H/H(   8)   H/H(   8)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)
-   1.35   H/H(  10)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)
-   1.50   R/R( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)
-   1.70   D/R( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)
+   1.20   H/H(   9)   H/H(   9)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)
+   1.35   H/H(  11)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)
+   1.50   R/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)
+   1.70   R/R( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)   D/D( 150)

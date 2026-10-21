@@ -14,3 +14,12 @@
   7. Joint dry friction → 4 mm dead-band → frictionloss 0 (emulates FR3 torque-sensor loop).
 - Physics validation: slip threshold F_slip/F_Coulomb = 0.86–0.95 over 6 (m, μ) pairs (`logs/physics_validation_raw.txt`).
 - **Milestone 1 met**: 9/9 tests pass. Nominal frozen policy succeeded in 30/30 seeds (height error 0.40 mm mean, 0.60 mm max, tolerance 5 mm). Failure map of the frozen policy: `logs/frozen_policy_landscape.txt`.
+
+## 2026-10-21: Milestone 2 (mismatch detection)
+- Controller fix found via a nominal false failure: acceleration feedforward (Λ·a_des) added. Min-jerk deceleration had overshot ~7 mm, so the palm touched the block top (2/200 nominal reflexes). Tracking error is now within ±1.2 mm. Nominal frozen success: 200/200 (calibration) and 300/300 (validation).
+- Monitor: rigid-grasp prediction, residuals (slip, force, track), per-50 ms nominal envelope from 200 nominal episodes, threshold at the 99th percentile ×1.05 of per-episode persistent peak score (3.25), persistence 3 steps.
+- Held-out nominal false alarm: 4/300 = 1.3% [0.5, 3.4] (target was 1%; slightly above, reported as is).
+- Detection: 97–100% on all changed conditions; 100% of frozen-policy failures raised an alarm. Median delay 0.16–0.26 s after lift start.
+- Unnecessary alarms: "mild" condition (m 0.8–1.2, μ 0.3–0.7) alarmed on 11/11 frozen successes. These are real model mismatches, but an intervention there would be unnecessary. This is tracked as a metric.
+- Alarm features: heavy → track (100%); slippery/combined → force ≈60%, slip ≈30%, track ≈9% (similar patterns, so passive H2 vs H3 is ambiguous as predicted).
+- Outputs: results/monitor/{calibration.json, detection.csv, summary.json}, logs/monitor_calibration_output.txt

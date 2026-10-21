@@ -157,6 +157,7 @@ class FR3LiftEnv:
         self.t = 0.0
         self.x_des = np.zeros(3)
         self.v_des = np.zeros(3)
+        self.a_des = np.zeros(3)
         self.R_des = np.eye(3)
         self._jacp = np.zeros((3, m.nv))
         self._jacr = np.zeros((3, m.nv))
@@ -185,6 +186,7 @@ class FR3LiftEnv:
         self.t = 0.0
         self.x_des = d.site_xpos[self.tcp_sid].copy()
         self.v_des = np.zeros(3)
+        self.a_des = np.zeros(3)
         self.R_des = d.site_xmat[self.tcp_sid].reshape(3, 3).copy()
         self.rng = rng
         self.stats = {"peak_grip_force": 0.0, "peak_ext_force": 0.0, "damaged": False,
@@ -199,6 +201,7 @@ class FR3LiftEnv:
         """Cartesian TCP target. Clipped to the workspace and to the maximum target speed."""
         if self.state.reflex:
             self.v_des = np.zeros(3)
+            self.a_des = np.zeros(3)
             return                                   # motion aborted until clear_reflex()
         r = self.cfg["robot"]
         pos = np.asarray(pos, float)
@@ -211,7 +214,9 @@ class FR3LiftEnv:
         if n > max_step:
             step *= max_step / n
         self.x_des = self.x_des + step
-        self.v_des = step / self.ctrl_dt
+        v_new = step / self.ctrl_dt
+        self.a_des = (v_new - self.v_des) / self.ctrl_dt
+        self.v_des = v_new
         if yaw is not None:
             # TCP pointing down; hand x-axis (finger direction) rotated by yaw about world z
             c, s = np.cos(yaw), np.sin(yaw)
@@ -238,6 +243,7 @@ class FR3LiftEnv:
         self.state.f_ext_filt[:] = 0.0
         self.x_des = self.data.site_xpos[self.tcp_sid].copy()
         self.v_des = np.zeros(3)
+        self.a_des = np.zeros(3)
 
     # ------------------------------------------------------------------ low level
     def _arm_torque(self) -> np.ndarray:
@@ -256,7 +262,7 @@ class FR3LiftEnv:
         Lam = np.linalg.inv(J @ np.linalg.solve(M[:7, :7], J.T) + 1e-6 * np.eye(6))
         zeta = self.cfg["robot"]["damping_ratio"]
         D = np.diag(2 * zeta * np.sqrt(np.diag(self.K) * np.clip(np.diag(Lam), 1e-3, None)))
-        F = self.K @ err - D @ v
+        F = self.K @ err - D @ v + Lam[:, :3] @ self.a_des          # acceleration feedforward
         tau = J.T @ F
         # null-space posture task
         Jpinv = np.linalg.pinv(J)
@@ -312,6 +318,7 @@ class FR3LiftEnv:
                 st.reflex = True
                 self.x_des = d.site_xpos[self.tcp_sid].copy()
                 self.v_des = np.zeros(3)
+                self.a_des = np.zeros(3)
         self.t += self.ctrl_dt
         gf = self.contact_grip_force()
         self.stats["peak_grip_force"] = max(self.stats["peak_grip_force"], gf)

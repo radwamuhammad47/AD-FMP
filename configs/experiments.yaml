@@ -1,0 +1,33 @@
+# Seed ranges are disjoint between calibration, development and final test (never reused).
+seeds:
+  monitor_calibration: [0, 200]       # nominal-only, fit the monitor envelope and threshold
+  monitor_validation: [1000, 1300]    # nominal-only, false-alarm rate (held out)
+  obs_model_calibration: [2000, 2400] # dev conditions, fit observation-model parameters
+  dev: [3000, 3400]                   # tune lambdas / fixed correction / stopping thresholds
+  test: [5000, 6000]                  # final evaluation only, run once after freezing
+
+# Physical condition ranges (uniform). H labels are for evaluation only.
+conditions:
+  dev:
+    H4_nominal:  {mass: [0.45, 0.55], friction: [0.70, 0.90]}
+    H1_heavy:    {mass: [1.20, 1.50], friction: [0.70, 0.90]}
+    H2_slippery: {mass: [0.45, 0.55], friction: [0.20, 0.30]}
+    H3_both:     {mass: [1.20, 1.50], friction: [0.20, 0.30]}
+  unseen:
+    H1_heavy:    {mass: [1.50, 1.70], friction: [0.70, 0.90]}
+    H2_slippery: {mass: [0.45, 0.55], friction: [0.15, 0.20]}
+    H3_both:     {mass: [1.50, 1.70], friction: [0.15, 0.20]}
+    mild:        {mass: [0.80, 1.20], friction: [0.30, 0.70]}   # in the gaps between hypothesis boxes
+
+# Region definition that maps (m, mu) to a hypothesis label (used for scoring and for the
+# hypothesis-level posterior). Thresholds sit between the nominal and changed ranges.
+hypothesis_regions:
+  mass_threshold: 0.80        # m > 0.80 kg  -> mass changed
+  friction_threshold: 0.50    # mu < 0.50    -> friction changed
+
+monitor:
+  bin_dt: 0.05
+  duration: 3.5               # lift (1.5 s) + hold (2.0 s)
+  persistence: 3              # consecutive control steps (30 ms)
+  target_false_alarm_rate: 0.01
+  std_floor: {slip: 0.0015, force: 0.3, track: 0.0003}
