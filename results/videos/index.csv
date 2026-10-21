@@ -23,12 +23,12 @@ fragile,dev:H2_slippery,A_frozen,5600,0.4741238590428782,0.298989931877367,False
 fragile,dev:H2_slippery,D_passive,5600,0.4741238590428782,0.298989931877367,True,True,success,success,True,results/videos/fragile/dev_H2_slippery__D_passive__seed5600.mp4
 fragile,dev:H2_slippery,E_active,5600,0.4741238590428782,0.298989931877367,True,True,success,success,True,results/videos/fragile/dev_H2_slippery__E_active__seed5600.mp4
 fragile,dev:H2_slippery,G_sysid,5600,0.4741238590428782,0.298989931877367,True,True,success,success,True,results/videos/fragile/dev_H2_slippery__G_sysid__seed5600.mp4
-fragile,unseen:mild,A_frozen,5602,1.156556037238918,0.6025463742898016,False,False,drop,drop,True,results/videos/fragile/unseen_mild__A_frozen__seed5602.mp4
-fragile,unseen:mild,D_passive,5602,1.156556037238918,0.6025463742898016,True,True,success,success,True,results/videos/fragile/unseen_mild__D_passive__seed5602.mp4
-fragile,unseen:mild,E_active,5602,1.156556037238918,0.6025463742898016,True,True,success,success,True,results/videos/fragile/unseen_mild__E_active__seed5602.mp4
-fragile,unseen:mild,G_sysid,5602,1.156556037238918,0.6025463742898016,True,True,success,success,True,results/videos/fragile/unseen_mild__G_sysid__seed5602.mp4
 fragile,dev:H3_both,A_frozen,5600,1.2723715771286346,0.298989931877367,False,False,drop,drop,True,results/videos/fragile/dev_H3_both__A_frozen__seed5600.mp4
 fragile,dev:H3_both,D_passive,5600,1.2723715771286346,0.298989931877367,False,False,drop,drop,True,results/videos/fragile/dev_H3_both__D_passive__seed5600.mp4
 fragile,dev:H3_both,E_active,5600,1.2723715771286346,0.298989931877367,False,False,drop,drop,True,results/videos/fragile/dev_H3_both__E_active__seed5600.mp4
 fragile,dev:H3_both,G_sysid,5600,1.2723715771286346,0.298989931877367,False,False,reflex,reflex,True,results/videos/fragile/dev_H3_both__G_sysid__seed5600.mp4
+fragile,unseen:mild,A_frozen,5602,1.156556037238918,0.6025463742898016,False,False,drop,drop,True,results/videos/fragile/unseen_mild__A_frozen__seed5602.mp4
+fragile,unseen:mild,D_passive,5602,1.156556037238918,0.6025463742898016,True,True,success,success,True,results/videos/fragile/unseen_mild__D_passive__seed5602.mp4
+fragile,unseen:mild,E_active,5602,1.156556037238918,0.6025463742898016,True,True,success,success,True,results/videos/fragile/unseen_mild__E_active__seed5602.mp4
+fragile,unseen:mild,G_sysid,5602,1.156556037238918,0.6025463742898016,True,True,success,success,True,results/videos/fragile/unseen_mild__G_sysid__seed5602.mp4
 fragile,dev:H3_both,E_fixedprobe,5600,1.2723715771286346,0.298989931877367,False,False,height,height,True,results/videos/fragile/dev_H3_both__E_fixedprobe__seed5600.mp4
