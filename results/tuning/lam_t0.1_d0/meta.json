@@ -1,0 +1,47 @@
+{
+ "args": {
+  "split": "dev",
+  "conditions": "dev:H1_heavy,dev:H2_slippery,dev:H3_both",
+  "methods": "E_active",
+  "n": 40,
+  "seed_offset": 0,
+  "methods_config": "configs/methods.yaml",
+  "override": [
+   "E_active.lambdas={time: 0.1, risk: 1.0, disruption: 0}"
+  ],
+  "env_override": [],
+  "out": "results/tuning/lam_t0.1_d0",
+  "procs": 22
+ },
+ "policy_checksum": "c154ea759a56d953",
+ "n_episodes": 120,
+ "wall_s": 28.2,
+ "methods_config": {
+  "common": {
+   "max_probes": 3,
+   "abort_below": 0.1,
+   "temperature": 2.0,
+   "stop_expected_success": 0.9
+  },
+  "B_fixed": {
+   "fixed_grip": 35.0,
+   "fixed_load": 1.35
+  },
+  "E_active": {
+   "objective": "eig",
+   "lambdas": {
+    "time": 0.02,
+    "risk": 1.0,
+    "disruption": 0.05
+   },
+   "min_score": 0.0
+  },
+  "E_fixedprobe": {
+   "fixed_probe": "weigh_firm"
+  }
+ },
+ "overrides": [
+  "E_active.lambdas={time: 0.1, risk: 1.0, disruption: 0}"
+ ],
+ "env_overrides": []
+}

@@ -1,0 +1,16 @@
+# Method parameters. Values marked TUNE are calibrated on dev seeds only and then frozen
+# (the frozen copy is written to results/frozen_methods.yaml before the test run).
+common:
+  max_probes: 3
+  abort_below: 0.1
+  temperature: 2.0              # tuned: dev Brier 0.131 (T=1: 0.145), results/tuning/temperature.json
+  stop_expected_success: 0.9    # fixed stopping threshold
+B_fixed:
+  fixed_grip: 35.0              # tuned: scripts/tune_fixed_correction.py (dev, success model)
+  fixed_load: 1.35              # tuned (expected dev success H1 1.00, H2 0.00, H3 0.95)
+E_active:
+  objective: eig
+  lambdas: {time: 0.1, risk: 1.0, disruption: 0.1}   # tuned on dev (results/tuning/lam_*): all <=0.1 tie at 0.992; 0.1 fastest; >=0.2 never probes (0.692)
+  min_score: 0.0
+E_fixedprobe:
+  fixed_probe: weigh_firm       # tuned: 4-way tie at 0.992 dev success, shortest time
