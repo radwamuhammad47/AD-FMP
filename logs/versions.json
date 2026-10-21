@@ -1,8 +1,8 @@
 {
   "cpu": "13th Gen Intel(R) Core(TM) i7-13700F",
   "frozen_policy_checksum": "c154ea759a56d953",
-  "git_commit": "0371e9afaf5564bb51e216427e7675292f73626c",
-  "git_dirty": false,
+  "git_commit": "1a7ea3162d36a6a42f2d2dee2bf226f72ea1c7d8",
+  "git_dirty": true,
   "gpu": "NVIDIA GeForce RTX 4080, 580.178.04",
   "menagerie_commit": "bf756430b615819654b640f321c71ba5c3ebeef8",
   "packages": {
@@ -34,11 +34,12 @@
     "python-dateutil": "2.9.0.post0",
     "scipy": "1.18.1",
     "six": "1.17.0",
+    "tabulate": "0.10.0",
     "typing_extensions": "4.16.0",
     "websockets": "17.3",
     "zipp": "4.1.1"
   },
   "platform": "Linux-6.8.1-1015-realtime-x86_64-with-glibc2.39",
   "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-  "timestamp": "2026-10-21T18:26:41"
+  "timestamp": "2026-10-21T22:41:09"
 }

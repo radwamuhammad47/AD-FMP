@@ -86,9 +86,10 @@ def overlay(img, title, sub, s, t, final=None):
             d.rectangle([x0 + 110, yy + 3, x0 + 110 + 55 * p, yy + 14], fill=(90, 170, 255, 230))
             d.text((x0 + 170, yy), f"{p:.2f}", font=FONT, fill=(255, 255, 255))
     if final is not None:
-        ok, mode = final
-        txt = "SUCCESS" if ok else f"FAILURE ({mode})"
-        col = (40, 200, 90, 220) if ok else (220, 60, 60, 220)
+        ok, mode = final[:2]
+        aborted = len(final) > 2 and final[2]
+        txt = "SUCCESS" if ok else ("SAFE STOP: task infeasible, object left unharmed" if aborted else f"FAILURE ({mode})")
+        col = (40, 200, 90, 220) if ok else ((230, 160, 20, 230) if aborted else (220, 60, 60, 220))
         d.rectangle([0, im.height - 44, im.width, im.height], fill=col)
         d.text((12, im.height - 36), txt, font=FONT_B, fill=(255, 255, 255))
     return np.asarray(im)
@@ -126,6 +127,12 @@ def run_and_capture(method, cond, seed, renderer, cams):
                 renderer.update_scene(env.data, camera=cam); imgs.append(renderer.render().copy())
             close_frames.append((imgs[0], s, env.t)); wide_frames.append(imgs[1])
         k += 1
+    # final frame after the episode ends (captures e.g. a safe stop decided on the last step)
+    s = status(ag, obs, a)
+    imgs = []
+    for cam in cams:
+        renderer.update_scene(env.data, camera=cam); imgs.append(renderer.render().copy())
+    close_frames.append((imgs[0], s, env.t)); wide_frames.append(imgs[1])
     return close_frames, wide_frames, title, sub, (m, mu)
 
 
@@ -161,7 +168,7 @@ def main():
             env = FR3LiftEnv(rx.G_["cfg"]); m, mu = sample_condition(EXP["conditions"][cond.split(":")[0]][cond.split(":")[1]], seed)
             r = rx.run_episode(env, rx.make_agent(method, env, {"mass": m, "friction": mu}, seed), m, mu, seed)
             close, wide, title, sub, _ = run_and_capture(method, cond, seed, renderer, cams)
-            final = (r["success"], r["failure_mode"])
+            final = (r["success"], r["failure_mode"], bool(r.get("aborted")) and not r.get("harmful"))
             frames = []
             for i, (cimg, s, t) in enumerate(close):
                 last = i >= len(close) - 2 * FPS
@@ -180,6 +187,8 @@ def main():
                                                                and r["failure_mode"] == logged.failure_mode),
                           "video": path})
             print(f"{cond:20s} {method:14s} seed {seed}: replay={r['success']} logged={None if logged is None else bool(logged.success)} -> {path}")
+        if len(methods) < 2:
+            continue                                        # single-method render: no comparison grid
         n = max(len(v) for v in tiles.values())
         grid = []
         for i in range(n):
@@ -191,7 +200,9 @@ def main():
     idx = pd.DataFrame(index)
     p = "results/videos/index.csv"
     if os.path.exists(p):
-        old = pd.read_csv(p); idx = pd.concat([old[old.scenario != a.scenario], idx])
+        old = pd.read_csv(p)
+        key = lambda df: df.scenario + "|" + df.condition + "|" + df.method
+        idx = pd.concat([old[~key(old).isin(set(key(idx)))], idx])
     idx.to_csv(p, index=False)
     renderer.close()
     mm_ = idx[(idx.scenario == a.scenario) & idx.match.notna()].match
