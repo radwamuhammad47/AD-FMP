@@ -1,2 +1,3 @@
 .venv/bin/python scripts/run_experiment.py --split test --n 200 --conditions dev:H4_nominal,dev:H1_heavy,dev:H2_slippery,dev:H3_both,unseen:H1_heavy,unseen:H2_slippery,unseen:H3_both,unseen:mild --methods A_frozen,B_fixed,C_random,D_passive,E_active,E_fixedprobe,F_oracle,G_sysid --methods-config results/frozen/methods_robust.yaml --out results/test/main_robust
 .venv/bin/python scripts/run_experiment.py --split test --seed-offset 200 --n 200 [8 conditions] [8 methods] --methods-config results/frozen/methods_robust_v2.yaml --out results/test/main_robust_v2
+v3 test: seeds 5400-5499 (offset 400, n 100), results/frozen/methods_robust_v3.yaml -> results/test/main_robust_v3

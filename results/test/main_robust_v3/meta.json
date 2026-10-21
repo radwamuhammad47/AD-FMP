@@ -1,0 +1,45 @@
+{
+ "args": {
+  "split": "test",
+  "conditions": "dev:H4_nominal,dev:H1_heavy,dev:H2_slippery,dev:H3_both,unseen:H1_heavy,unseen:H2_slippery,unseen2:H1_heavy,unseen2:H2_slippery,unseen2:mild",
+  "methods": "D_passive,E_active,E_fixedprobe,G_sysid,F_oracle",
+  "n": 100,
+  "seed_offset": 400,
+  "methods_config": "results/frozen/methods_robust_v3.yaml",
+  "override": [],
+  "env_override": [],
+  "out": "results/test/main_robust_v3",
+  "procs": 22
+ },
+ "policy_checksum": "c154ea759a56d953",
+ "n_episodes": 4500,
+ "wall_s": 1923.2,
+ "methods_config": {
+  "common": {
+   "max_probes": 3,
+   "abort_below": 0.1,
+   "temperature": 2.0,
+   "stop_expected_success": 0.9,
+   "robust_stop": true
+  },
+  "B_fixed": {
+   "fixed_grip": 35.0,
+   "fixed_load": 1.35
+  },
+  "E_active": {
+   "objective": "voi",
+   "lambdas": {
+    "time": 0.005,
+    "risk": 1.0,
+    "disruption": 0.02
+   },
+   "min_score": 0.0,
+   "n_mc": 32
+  },
+  "E_fixedprobe": {
+   "fixed_probe": "weigh_firm"
+  }
+ },
+ "overrides": [],
+ "env_overrides": []
+}
