@@ -1,0 +1,5 @@
+MuJoCo 3.16.0 | nq=16 nu=9 dt=0.002 | policy c154ea759a56d953
+nominal   m=0.5   mu=0.8   success=True  mode=success  height_err=   0.4 mm  sim=6.7s wall=0.53s
+heavy     m=1.35  mu=0.8   success=False mode=drop     height_err= 150.1 mm  sim=6.7s wall=0.52s
+slippery  m=0.5   mu=0.25  success=False mode=drop     height_err= 150.1 mm  sim=6.7s wall=0.53s
+both      m=1.35  mu=0.25  success=False mode=drop     height_err= 150.1 mm  sim=6.7s wall=0.53s

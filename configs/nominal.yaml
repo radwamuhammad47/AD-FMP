@@ -1,0 +1,53 @@
+# Nominal configuration for the FR3 lift task. Physical units: SI.
+sim:
+  timestep: 0.002          # s (500 Hz low-level torque loop)
+  control_decimation: 5    # policy/monitor rate = 100 Hz
+  cone: elliptic
+  impratio: 10
+  noslip_iterations: 10     # removes soft-contact creep; slip threshold then matches Coulomb within ~7% (logs/physics_validation.md)
+
+block:
+  half_size: [0.025, 0.025, 0.03]   # 5 x 5 x 6 cm; grasped across x (5 cm < 8 cm stroke); fingers reach ~4 cm below palm
+  nominal_mass: 0.5                 # kg
+  nominal_friction: 0.8             # finger-pad / object sliding friction (MuJoCo max-rule; block geom set low)
+  block_geom_friction: 0.05         # so that pad friction alone defines the pad-object coefficient
+  floor_friction: 0.6
+  init_xy: [0.50, 0.0]
+  init_xy_noise: 0.02               # uniform +- (m)
+  init_yaw_noise: 0.25              # uniform +- (rad)
+  max_grip_force: 40.0              # N per finger; above this the object counts as damaged (known object spec)
+
+robot:
+  home_q: [0.0, 0.0, 0.0, -2.2, 0.0, 2.2, 0.785398]
+  tau_limit: [87, 87, 87, 87, 12, 12, 12]
+  cart_stiffness: [800, 800, 800, 60, 60, 60]      # N/m, Nm/rad (Cartesian impedance, FR3-example style)
+  damping_ratio: 1.0                                # with task-space inertia (unit-mass 2*sqrt(K) overshot ~4 mm)
+  nullspace_stiffness: 10.0
+  max_ee_speed: 0.5                                 # m/s safety limit on commanded target motion
+  workspace_min: [0.25, -0.35, 0.0]
+  workspace_max: [0.75,  0.35, 0.60]
+  # Emulates franka setCollisionBehavior: reflex when |measured - modeled| external force exceeds threshold.
+  reflex_force_threshold: 10.0                      # N (sensitive collision-detection setting)
+  reflex_filter_tau: 0.05                           # s low-pass on the external-force estimate
+
+gripper:                    # emulates Franka Hand grasp(width, speed, force) / move(width, speed)
+  max_force: 70.0           # N continuous (Franka Hand datasheet)
+  speed: 0.05               # m/s per-finger closing speed
+  velocity_gain: 20.0       # free-motion velocity servo gain (N per m/s of actuator velocity)
+  force_ramp_time: 0.1      # s, ramp from contact to commanded grasp force
+  pad:                      # single flat contact pad per finger (finger frame)
+    half_size: [0.009, 0.002, 0.009]
+    pos: [0.0, 0.002, 0.045]
+    condim: 4               # sliding + torsional friction
+
+sensors:                    # additive Gaussian noise std on observations given to the agent
+  object_pos_noise: 0.001   # m (external tracker)
+  ee_pos_noise: 0.0002      # m
+  width_noise: 0.0002       # m
+  wrench_noise: 0.3         # N on estimated external force
+
+task:                       # pre-registered success criterion (docs/experiment_design.md)
+  target_height: 0.15       # m, block bottom above table
+  height_tolerance: 0.005   # m, over the final hold window
+  hold_window: 1.0          # s
+  time_budget: 25.0         # s per episode, including probes and retries

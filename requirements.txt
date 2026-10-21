@@ -1,0 +1,9 @@
+# Direct dependencies (exact resolved versions are locked in requirements.lock)
+mujoco>=3.2
+gymnasium>=1.0
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+matplotlib>=3.9
+pytest>=8.0
+pyyaml>=6.0
