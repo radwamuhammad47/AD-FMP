@@ -49,7 +49,14 @@ PROBE_LIBRARY: dict[str, ProbeSpec] = {p.name: p for p in [
               description="firm micro-lift, then ramp grip down until slip: slip-onset force ~ m/mu"),
     ProbeSpec("squeeze_only", 30.0, 0.0, lift_dz=0.0, hold_T=0.6,
               description="grip without lifting (control probe: expected to carry no m/mu information)"),
+    # fragile-object variants (object grip limit 20 N -> probe grip <= 18 N)
+    ProbeSpec("weigh_18", 18.0, 0.5, description="fragile: 18 N micro-lift, nominal load"),
+    ProbeSpec("weigh_18_heavyload", 18.0, 1.4, description="fragile: 18 N micro-lift, load 1.4 kg"),
+    ProbeSpec("slip_ramp_18", 18.0, 0.5, hold_T=0.6, ramp_rate=20.0, description="fragile: ramp from 18 N"),
+    ProbeSpec("squeeze_18", 18.0, 0.0, lift_dz=0.0, hold_T=0.6, description="fragile: control probe"),
 ]}
+ROBUST_PROBES = ["weigh_firm", "weigh_firm_heavyload", "weigh_mid", "relift_nominal", "slip_ramp", "squeeze_only"]
+FRAGILE_PROBES = ["weigh_18", "weigh_18_heavyload", "weigh_mid", "relift_nominal", "slip_ramp_18", "squeeze_18"]
 
 FEATURE_NAMES = ("d_obj", "slip", "force", "track", "f_slip")
 LOWER_T = 1.0        # s, gentle set-down (0.5 s gave ~20 N impact transients with 1.35 kg blocks)

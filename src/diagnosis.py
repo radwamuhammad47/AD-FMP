@@ -35,7 +35,7 @@ SEGMENT_FEATURES = {
 
 
 def _seg_kind(seg: str) -> str:
-    return "passive" if seg == "passive" else ("probe_ramp" if seg == "slip_ramp" else "probe")
+    return "passive" if seg == "passive" else ("probe_ramp" if seg.startswith("slip_ramp") else "probe")
 
 
 def _t_logpdf(x, mu, sd):
@@ -45,10 +45,11 @@ def _t_logpdf(x, mu, sd):
 
 
 class ObservationModel:
-    def __init__(self, exp: dict, raw_csv: str | None = None, use_force: bool = True):
+    def __init__(self, exp: dict, raw_csv: str | list | None = None, use_force: bool = True):
         om = exp["obs_model"]
         self.exp, self.use_force = exp, use_force
-        df = pd.read_csv(raw_csv or os.path.join(ROOT, "results/obs_model/raw.csv"))
+        paths = raw_csv if isinstance(raw_csv, list) else [raw_csv or os.path.join(ROOT, "results/obs_model/raw.csv")]
+        df = pd.concat([pd.read_csv(p if os.path.isabs(p) else os.path.join(ROOT, p)) for p in paths], ignore_index=True)
         n = om["n_calib"]
         self.cm = np.geomspace(*om["calib_mass"], n)
         self.cf = np.geomspace(*om["calib_friction"], n)
@@ -135,8 +136,9 @@ class ObservationModel:
 class Belief:
     """Grid posterior over (mass, friction) with a hypothesis-level summary and full history."""
 
-    def __init__(self, model: ObservationModel, exp: dict, temperature: float = 1.0):
+    def __init__(self, model: ObservationModel, exp: dict, temperature: float = 1.0, box_weight: float | None = None):
         self.m, self.exp, self.T = model, exp, temperature
+        self.box_weight = exp["prior"]["box_weight"] if box_weight is None else box_weight
         r = exp["hypothesis_regions"]
         heavy, slip = model.PM > r["mass_threshold"], model.PF < r["friction_threshold"]
         self.masks = {"H1": heavy & ~slip, "H2": ~heavy & slip, "H3": heavy & slip, "H4": ~heavy & ~slip}
@@ -147,7 +149,7 @@ class Belief:
     def _prior(self, exp) -> np.ndarray:
         """Equal weight on the four dev boxes (uniform within each, in log space), plus a
         broad uniform component so values outside the boxes remain possible."""
-        w = exp["prior"]["box_weight"]
+        w = self.box_weight
         boxes = exp["conditions"]["dev"]
         P = np.zeros_like(self.m.PM)
         for rg in boxes.values():

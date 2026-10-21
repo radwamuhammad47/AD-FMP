@@ -56,7 +56,7 @@ import numpy as np  # noqa: E402
 from .action_corrector import (Correction, CorrectedPolicy, F_MIN, F_SAFE_MAX, L_MAX,  # noqa: E402
                                choose_correction, expected_success, required_grip)
 from .diagnosis import Belief  # noqa: E402
-from .probes import PROBE_LIBRARY, ProbeSegment, SafeStop, passive_features  # noqa: E402
+from .probes import PROBE_LIBRARY, ROBUST_PROBES, ProbeSegment, SafeStop, passive_features  # noqa: E402
 
 RETRY_TIME = 7.0     # s reserved for the corrected attempt (frozen policy duration ~6.4 s + margin)
 G = 9.81
@@ -133,6 +133,8 @@ class DiagnosticAgent:
                     self.events.append({"t": obs["t"], "event": "probe_done", "probe": self.seg.spec.name, "obs": y})
                     if self.belief is not None:
                         self.belief.update(self.seg.spec.name, y)
+                    if getattr(self, "alt_belief", None) is not None:
+                        self.alt_belief.update(self.seg.spec.name, y)
                     self._last_probe_obs = y
                 self.gp = self.seg.gp
                 self._deliberate(obs)
@@ -179,27 +181,43 @@ class DiagnosticAgent:
         if mode == "B_fixed":
             return self._start_retry(Correction(self.p["fixed_grip"], self.p["fixed_load"], "fixed",
                                                 "fixed correction (calibrated on dev)"), obs)
+        f_max = self.p.get("f_max", F_SAFE_MAX)
         if mode == "F_oracle":
-            return self._start_retry(oracle_correction(self.truth, self.sm, self.info), obs)
+            return self._start_retry(oracle_correction(self.truth, self.sm, self.info, f_max), obs)
         if mode == "G_sysid":
+            wp = self.p.get("sysid_probe", "weigh_firm")
             if not self.probes_run:
-                return self._start_probe("weigh_firm", obs)
+                return self._start_probe(wp, obs)
             y = self._last_probe_obs
-            spec = PROBE_LIBRARY["weigh_firm"]
+            spec = PROBE_LIBRARY[wp]
             if y.get("reflex") or not np.isfinite(y.get("force", np.nan)):
                 m_hat = spec.load + 18.0 / G
             else:
                 m_hat = spec.load + y["force"] / G          # quasi-static least squares over the hold window
             self.decision_info = {"m_hat": m_hat}
-            return self._start_retry(Correction(F_SAFE_MAX, float(np.clip(m_hat, 0.0, L_MAX)), "sysid",
+            return self._start_retry(Correction(f_max, float(np.clip(m_hat, 0.0, L_MAX)), "sysid",
                                                 f"payload ID m_hat={m_hat:.2f} kg, max safe grip"), obs)
         # Bayesian modes
         if self.belief is None:
-            self.belief = Belief(self.model, self.model.exp, self.p.get("temperature", 1.0))
+            self.belief = Belief(self.model, self.model.exp, self.p.get("temperature", 1.0), self.p.get("prior_box_weight"))
             self.belief.update("passive", passive_features(self.monitor))
-        corr, info = choose_correction(self.belief, self.sm, self.p.get("abort_below", 0.1))
+            if self.p.get("robust_stop"):
+                # same observations, broad (uniform log-space) prior: used only to check that the
+                # stopping decision does not hinge on the prior (v2, see docs/experiment_design.md)
+                self.alt_belief = Belief(self.model, self.model.exp, self.p.get("temperature", 1.0), 0.0)
+                self.alt_belief.update("passive", passive_features(self.monitor))
+
+        corr, info = choose_correction(self.belief, self.sm, self.p.get("abort_below", 0.1), f_max=f_max)
         best_es = max(info["expected_success"].values())
         self.decision_info = info
+        if self.p.get("wrong_diagnosis") and corr is not None:
+            # ablation 4: act on the most probable hypothesis other than the MAP one
+            hp = self.belief.hyp_probs()
+            cands = info["candidates"]
+            alt = max((h for h in cands if h != info["chosen"]), key=lambda h: hp[h], default=None)
+            if alt is not None:
+                c = cands[alt]
+                corr = Correction(c["grip_force"], c["load"], f"wrong_{alt}", f"ablation: acting on {alt}")
         if mode == "D_passive":
             return self._start_retry(corr, obs, "no correction expected to succeed")
         if mode == "E_fixedprobe":
@@ -209,10 +227,14 @@ class DiagnosticAgent:
             return self._start_retry(corr, obs, "no correction expected to succeed")
         # active / random: sequential probing with a stopping rule
         stop_es = self.p.get("stop_expected_success", 0.9)
-        if best_es >= stop_es:
+        if self.p.get("robust_stop") and corr is not None:
+            alt_es = expected_success(self.alt_belief, self.sm, corr)
+            self.decision_info["robust_expected_success"] = alt_es
+            best_es = min(best_es, alt_es)
+        if self.p.get("stop_rule", "fixed") == "fixed" and best_es >= stop_es:
             return self._start_retry(corr, obs, "")
         if mode == "C_random":
-            cands = [n for n in PROBE_LIBRARY if self._can_probe(n, obs)]
+            cands = [n for n in self.p.get("probes", ROBUST_PROBES) if self._can_probe(n, obs)]
             if cands:
                 return self._start_probe(str(self.rng.choice(cands)), obs)
             return self._start_retry(corr, obs, "no correction expected to succeed")
@@ -244,7 +266,7 @@ class DiagnosticAgent:
         return out
 
 
-def oracle_correction(truth: dict, sm, info) -> Correction:
+def oracle_correction(truth: dict, sm, info, f_max: float = F_SAFE_MAX) -> Correction:
     """Cause-specific rule with the true parameters (same rule family as the Bayesian corrector)."""
     m, mu = truth["mass"], truth["friction"]
     from .conditions import load_experiments, region_label
@@ -252,5 +274,7 @@ def oracle_correction(truth: dict, sm, info) -> Correction:
     if h == "H4":
         return Correction(F_MIN, 0.5, "oracle_H4", "oracle: nominal")
     L = 0.5 if h == "H2" else float(np.clip(m, 0, L_MAX))
-    F = float(np.clip(required_grip(max(m, 0.5) if h == "H2" else m, mu, sm), F_MIN, F_SAFE_MAX))
-    return Correction(F, L, f"oracle_{h}", "oracle")
+    F_req = required_grip(max(m, 0.5) if h == "H2" else m, mu, sm)
+    if F_req > f_max:
+        return None                                   # infeasible within the grip limit: safe stop
+    return Correction(float(np.clip(F_req, F_MIN, f_max)), L, f"oracle_{h}", "oracle")

@@ -68,12 +68,18 @@ def job(args):
 
 
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--segments", default=",".join(["passive", *["weigh_firm", "weigh_firm_heavyload", "weigh_mid",
+                                                               "relift_nominal", "slip_ramp", "squeeze_only"]]))
+    ap.add_argument("--out-csv", default=f"{OUT}/raw.csv")
+    args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     seeds = list(seed_range(EXP, "obs_model_calibration"))
     n, k = OM["n_calib"], OM["seeds_per_point"]
     assert len(seeds) == n * n * k
     jobs = []
-    for seg in ["passive", *PROBE_LIBRARY]:
+    for seg in args.segments.split(","):
         for idx, s in enumerate(seeds):
             p, r = divmod(idx, k)
             i, j = divmod(p, n)
@@ -81,7 +87,7 @@ if __name__ == "__main__":
     with Pool(22) as pool:
         rows = pool.map(job, jobs, chunksize=8)
     df = pd.DataFrame(rows)
-    df.to_csv(f"{OUT}/raw.csv", index=False)
+    df.to_csv(args.out_csv, index=False)
     print(df.groupby("segment")[["reflex"]].mean().round(3).T.to_string())
     if "damaged" in df:
         print("probe damage events:", int(df.damaged.fillna(False).astype(bool).sum()),

@@ -113,7 +113,7 @@ class SuccessModel:
         mean = p["a1"] * (m - L) + p["b1"]
         from scipy.stats import norm
         ph = norm.cdf((p["tol"] - mean) / p["s1"]) - norm.cdf((-p["tol"] - mean) / p["s1"])
-        ok = (np.abs(m - L) * G < p["reflex_margin"]) & (F <= p["damage_force"])
+        ok = (np.abs(m - L) * G < p["reflex_margin"]) & (F <= p.get("grip_limit", p["damage_force"]))
         return hold * ph * ok
 
 

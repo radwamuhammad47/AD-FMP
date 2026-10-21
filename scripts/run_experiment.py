@@ -36,11 +36,23 @@ def setup(mcfg_path, overrides, env_overrides):
         k, v = kv.split("=", 1)
         sect, key = k.split(".", 1)
         G_["cfg"][sect][key] = yaml.safe_load(v)
-    use_force = G_["mcfg"]["common"].get("use_force", True)
-    G_["model"] = ObservationModel(EXP, use_force=use_force)
+    G_["models"], G_["cals"] = {}, {}
     G_["sm"] = SuccessModel()
-    G_["cal"] = MonitorCalibration.from_json(open(G_["mcfg"]["common"].get(
-        "monitor_calibration", "results/monitor/calibration.json")).read())
+    G_["sm"].p.update(G_["mcfg"]["common"].get("sm_override", {}))      # e.g. task tolerance in ablations
+
+
+def get_model(params):
+    key = (tuple(params.get("obs_raw") or ["results/obs_model/raw.csv"]), params.get("use_force", True))
+    if key not in G_["models"]:
+        G_["models"][key] = ObservationModel(EXP, raw_csv=list(key[0]), use_force=key[1])
+    return G_["models"][key]
+
+
+def get_cal(params):
+    path = params.get("monitor_calibration", "results/monitor/calibration.json")
+    if path not in G_["cals"]:
+        G_["cals"][path] = MonitorCalibration.from_json(open(path).read())
+    return G_["cals"][path]
 
 
 def make_agent(method, env, truth, seed):
@@ -48,12 +60,16 @@ def make_agent(method, env, truth, seed):
     info = env_info(env)
     if method == "A_frozen":
         return FrozenOnlyAgent(info)
-    params = {**mc["common"], **mc.get(method, {})}
+    base = method.split("@")[0]                       # "E_active@tag" = variant with its own params section
+    params = {**mc["common"], **mc.get(base, {}), **mc.get(method, {})}
     sel = None
-    if method == "E_active":
-        sel = ProbeSelector(G_["model"], G_["sm"], params["lambdas"], objective=params.get("objective", "eig"),
-                            probes=params.get("probes"))
-    return DiagnosticAgent(info, method, G_["cal"], G_["model"], G_["sm"], sel, params, truth, seed)
+    model = get_model(params)
+    if base == "E_active":
+        sel = ProbeSelector(model, G_["sm"], params["lambdas"], objective=params.get("objective", "eig"),
+                            probes=params.get("probes"), f_max=params.get("f_max", 35.0))
+    ag = DiagnosticAgent(info, base, get_cal(params), model, G_["sm"], sel, params, truth, seed)
+    ag.name = method
+    return ag
 
 
 def job(args):

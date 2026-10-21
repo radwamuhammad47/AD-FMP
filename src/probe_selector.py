@@ -19,7 +19,7 @@ import numpy as np
 
 from .action_corrector import expected_success, hypothesis_corrections
 from .diagnosis import Belief
-from .probes import PROBE_LIBRARY
+from .probes import PROBE_LIBRARY, ROBUST_PROBES
 
 
 def _hyp_entropy(post: np.ndarray, masks: dict) -> float:
@@ -30,10 +30,10 @@ def _hyp_entropy(post: np.ndarray, masks: dict) -> float:
 
 class ProbeSelector:
     def __init__(self, model, sm, lambdas: dict, n_mc: int = 128, objective: str = "eig",
-                 probes: list[str] | None = None):
-        self.model, self.sm, self.lam = model, sm, lambdas
+                 probes: list[str] | None = None, f_max: float = 35.0):
+        self.model, self.sm, self.lam, self.f_max = model, sm, lambdas, f_max
         self.n_mc, self.objective = n_mc, objective
-        self.probes = probes or list(PROBE_LIBRARY)
+        self.probes = probes or list(ROBUST_PROBES)
 
     def _posteriors(self, belief: Belief, seg: str, rng):
         post = belief.post.ravel()
@@ -53,12 +53,12 @@ class ProbeSelector:
         return float(h0 - np.mean(hs))
 
     def voi(self, belief: Belief, seg: str, rng) -> float:
-        cands = hypothesis_corrections(belief, self.sm)
+        cands = hypothesis_corrections(belief, self.sm, f_max=self.f_max)
         now = max(expected_success(belief, self.sm, c) for c in cands.values())
         gains = []
         for p in self._posteriors(belief, seg, rng):
             # corrections re-derived under the hypothetical posterior
-            cs = hypothesis_corrections(belief, self.sm, post=p)
+            cs = hypothesis_corrections(belief, self.sm, post=p, f_max=self.f_max)
             gains.append(max(expected_success(belief, self.sm, c, post=p) for c in cs.values()))
         return float(np.mean(gains) - now)
 

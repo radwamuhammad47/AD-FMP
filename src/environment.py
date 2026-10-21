@@ -190,7 +190,7 @@ class FR3LiftEnv:
         self.R_des = d.site_xmat[self.tcp_sid].reshape(3, 3).copy()
         self.rng = rng
         self._over_k = 0
-        self.stats = {"peak_grip_force": 0.0, "peak_ext_force": 0.0, "damaged": False,
+        self.stats = {"reflex_events": 0, "peak_grip_force": 0.0, "peak_ext_force": 0.0, "damaged": False,
                       "workspace_violation": False}
         # settle the block and the controller
         for _ in range(int(0.3 / self.ctrl_dt)):
@@ -317,6 +317,7 @@ class FR3LiftEnv:
             st.f_ext_filt = (1 - alpha) * st.f_ext_filt + alpha * f_ext
             if not st.reflex and np.linalg.norm(st.f_ext_filt) > r["reflex_force_threshold"]:
                 st.reflex = True
+                self.stats["reflex_events"] += 1
                 self.x_des = d.site_xpos[self.tcp_sid].copy()
                 self.v_des = np.zeros(3)
                 self.a_des = np.zeros(3)

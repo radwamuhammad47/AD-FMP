@@ -1,0 +1,5 @@
+method,condition,relift_nominal,slip_ramp,squeeze_only,weigh_firm,weigh_firm_heavyload,weigh_mid
+C_random,dev:H2_slippery,3,2,4,2,2,3
+C_random,dev:H3_both,5,3,6,2,3,3
+E_active,dev:H2_slippery,0,0,0,6,3,0
+E_active,dev:H3_both,0,0,0,8,4,0

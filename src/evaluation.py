@@ -61,10 +61,19 @@ def run_episode(env, agent, mass: float, friction: float, seed: int, keep_trace:
     trace = pd.DataFrame(rows, columns=["t", "attempt", "phase", "obj_h", "tcp_z", "target_z", "f_ext_z",
                                         "grip_cmd", "load_cfg", "reflex", "contact_force"])
     res = task_success(trace, env, agent)
+    # harmful-event bookkeeping: an object lifted > 5 cm that ends < 2 cm without being set down
+    drop = False
+    for _, g in trace.groupby("attempt"):
+        if len(g) and g.obj_h.max() > 0.05:
+            after = g.obj_h.iloc[int(np.argmax(g.obj_h.values)):]
+            drop = drop or bool((after < 0.02).any())
+    res["drop_from_height"] = drop
     res.update({"method": agent.name, "seed": seed, "mass": mass, "friction": friction,
                 "policy_checksum": policy_checksum(), "sim_time": env.t, "wall_time": time.time() - wall,
                 "n_attempts": getattr(agent, "attempt", 0) + 1, "peak_contact_force": env.stats["peak_grip_force"],
                 "peak_ext_force": env.stats["peak_ext_force"], "damaged": env.stats["damaged"],
+                "reflex_events": env.stats["reflex_events"],
+                "harmful": bool(env.stats["damaged"] or drop or env.stats["reflex_events"] > 0),
                 "workspace_violation": env.stats["workspace_violation"]})
     if hasattr(agent, "summary"):
         res.update(agent.summary())

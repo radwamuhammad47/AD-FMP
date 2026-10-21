@@ -1,0 +1,18 @@
+common:
+  max_probes: 3
+  abort_below: 0.1
+  temperature: 2.0
+  stop_expected_success: 0.9
+  robust_stop: true
+B_fixed:
+  fixed_grip: 35.0
+  fixed_load: 1.35
+E_active:
+  objective: eig
+  lambdas:
+    time: 0.1
+    risk: 1.0
+    disruption: 0.1
+  min_score: 0.0
+E_fixedprobe:
+  fixed_probe: weigh_firm
