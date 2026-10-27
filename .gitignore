@@ -4,4 +4,3 @@ __pycache__/
 .pytest_cache/
 results/**/raw_traces/
 MUJOCO_LOG.TXT
-results/videos/**/*.mp4
